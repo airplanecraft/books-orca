@@ -1,21 +1,22 @@
 // Wait for the agent of one workspace to stop working, by asking Orca for its state until it changes.
-// Book: Chapter 8, section 8.4
+// Book: Chapter 8, section 8.6
 // Run: node scripts/wait-for-agent.ts <workspace> <answer.json>...   (offline: recorded answers, read in order)
 //      node scripts/wait-for-agent.ts <workspace> --live             (online: asks the running Orca every 5 seconds)
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
+// region: wait
 interface Snapshot { result: { agents: Array<{ workspace?: string; state?: string }> } }
 
-// region: wait
-/** The state of the agent in one workspace as Orca reports it, or null when no agent is open there. */
+/** The state of one workspace's agent as Orca reports it, or null if none. */
 export function stateOf(snapshot: Snapshot, workspace: string): string | null {
-  return snapshot.result.agents.find((agent) => agent.workspace === workspace)?.state ?? null
+  const agent = snapshot.result.agents.find((row) => row.workspace === workspace)
+  return agent?.state ?? null
 }
 
-/** Ask until the state is anything but working. Offline the answers are files read in order; live, each answer asks Orca. */
-export function waitFor(answers: Array<() => string | null>): { state: string | null; asks: number } {
+/** Ask until the state is anything but working: recorded files, or Orca. */
+export function waitFor(answers: Array<() => string | null>) {
   let state: string | null = null
   for (let asks = 1; asks <= answers.length; asks += 1) {
     state = answers[asks - 1]()
@@ -25,6 +26,7 @@ export function waitFor(answers: Array<() => string | null>): { state: string | 
 }
 // endregion
 
+// region: run
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [workspace, ...rest] = process.argv.slice(2)
   if (!workspace || !rest.length) {
@@ -42,3 +44,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   console.log(`${workspace}: ${result.state ?? 'no agent'} after ${result.asks} ${rest[0] === '--live' ? 'asks' : 'recorded answers'}`)
   process.exit(result.state === 'done' ? 0 : 1)
 }
+// endregion

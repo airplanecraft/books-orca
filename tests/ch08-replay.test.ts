@@ -1,5 +1,5 @@
-// The chapter 8 scripts on the recorded answers: the board's lines, and the wait that ends when the agent is done.
-// Book: Chapter 8, section 8.5
+// The chapter 8 scripts on the recorded answers: the board's lines, the questions it asks live, and the wait that ends when the agent is done.
+// Book: Chapter 8, section 8.6
 // Run: node --test 'tests/*.test.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { board } from '../scripts/board.ts'
+import { board, fromOrca } from '../scripts/board.ts'
 import { stateOf, waitFor } from '../scripts/wait-for-agent.ts'
 
 const CODE_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -18,6 +18,18 @@ test('the board names each workspace with its branch and its agent state', () =>
   const lines = board(read('worktrees.json').result.worktrees, read('agents-done.json').result.agents)
   const row = (name: string, branch: string, state: string) => `${name.padEnd(14)}  ${branch.padEnd(22)}  ${state}`
   assert.deepEqual(lines, [row('main', 'main', '-'), row('cli-board', 'feature/cli-board', 'done (dsh)')])
+})
+
+test('live, the board asks once for the workspaces and once per workspace by its id selector', () => {
+  const asked: string[][] = []
+  const answers = [read('worktrees.json').result, { agents: [] }, read('agents-done.json').result]
+  const live = fromOrca('name:books-orca', (args) => { asked.push(args); return answers[asked.length - 1] })
+  assert.deepEqual(asked.map((args) => args.join(' ')), [
+    'worktree list --repo name:books-orca',
+    `agent list --worktree id:${live.worktrees[0].id}`,
+    `agent list --worktree id:${live.worktrees[1].id}`,
+  ])
+  assert.equal(board(live.worktrees, live.agents)[1].endsWith('done (dsh)'), true)
 })
 
 test('the wait ends at the first answer that is not working', () => {

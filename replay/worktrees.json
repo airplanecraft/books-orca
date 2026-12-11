@@ -3,7 +3,7 @@
   "worktrees": [
    {
     "id": "84de9928-2d84-4d9a-9dcc-1d52d8350a84::~/books-orca",
-    "path": "~/work/education/.work/orca-recording/books-orca",
+    "path": "~/books-orca",
     "head": "084a9a024ff372c086f184c7873430c6a3ca0e14",
     "branch": "refs/heads/main",
     "isMainWorktree": true,

@@ -17,7 +17,7 @@ The project itself has **no dependencies**: nothing to install, no lockfile. The
 
 ```text
 node scripts/seed.ts     # writes the starting records to data/ (ten books, four members, six loans)
-npm test                 # 114 tests, offline, no key
+npm test                 # 118 tests, offline, no key
 node src/server.ts       # the register on http://127.0.0.1:3000 (PORT to change it)
 ```
 
@@ -56,6 +56,7 @@ Besides the `chNN-end` tags, three tags mark a starting point that is not the en
 | 5 | `ch05/` | `scripts/review.ts`, `scripts/notes.ts` (reads `replay/notes.json`), `ch05/page.sh`: the review, the notes sent back, and a page read in the browser of the workspace. |
 | 6 | `ch06/` | `scripts/merge-plan.ts`, two demos in a temporary repository (a conflict, the hook), `.githooks/pre-commit`, and `scripts/make-remote.sh`: what may conflict, the hook, and a local bare repository as the remote. |
 | 7 | `ch07/` | `AGENTS.md` and the skill `.agents/skills/add-endpoint/SKILL.md` (both at the repository root), three scripts that show which of them reach the agent, and the `defaultTabs` region of `orca.yaml`. |
+| 8 | `ch08/` | `scripts/board.ts`, `scripts/wait-for-agent.ts`, and the recorded Orca CLI output in `replay/`. |
 
 ## Versions and errata
 
