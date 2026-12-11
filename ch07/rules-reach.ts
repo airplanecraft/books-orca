@@ -1,5 +1,5 @@
 // A rule file reaches a new worktree only once committed: worktrees come from commits.
-// Book: Chapter 7, section 7.2
+// Book: Chapter 7, section 7.3
 // Run: node ch07/rules-reach.ts   (in a temporary folder; your clone is not touched)
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs'
@@ -32,14 +32,16 @@ const seen = (folder: string): string =>
   existsSync(join(folder, 'AGENTS.md')) ? 'present' : 'missing'
 
 // region: reach
-writeFileSync(join(clone, 'AGENTS.md'), '# Notes for agents\n\n- Run npm test after a change.\n')
+const rules = '# Notes for agents\n\n- Run npm test after a change.\n'
+writeFileSync(join(clone, 'AGENTS.md'), rules)
 console.log('AGENTS.md written in the clone, not committed')
 git(clone, 'worktree', 'add', '-q', '-b', 'before', join(base, 'before'))
 console.log(`  new worktree "before": AGENTS.md ${seen(join(base, 'before'))}`)
 
 git(clone, 'add', 'AGENTS.md')
 git(clone, 'commit', '-q', '-m', 'Add AGENTS.md')
-console.log(`AGENTS.md committed on main: ${git(clone, 'log', '-1', '--format=%s')}`)
+const subject = git(clone, 'log', '-1', '--format=%s')
+console.log(`AGENTS.md committed on main: ${subject}`)
 git(clone, 'worktree', 'add', '-q', '-b', 'after', join(base, 'after'))
 console.log(`  new worktree "after": AGENTS.md ${seen(join(base, 'after'))}`)
 console.log(`  worktree "before" still: AGENTS.md ${seen(join(base, 'before'))}`)

@@ -10,4 +10,4 @@
 
 The two endpoint tests the agents wrote in this chapter are in `tests/rules.test.ts`; the tests of this chapter's exercises are in `tests/ch05-*.test.ts`.
 
-`scripts/review.ts` and `scripts/notes.ts` need neither Orca nor a key: the first reads git, the second the recording in `replay/`. `ch05/page.sh` needs a terminal of an Orca workspace, because it uses the `orca` command and the workspace's own browser. The exercises are in `solutions/`, one folder up, and `tests/ch05-*.test.ts` run the ones that can run offline.
+To follow the chapter, branch `ch05-start` from `ch04-end` for the workspaces; check out `ch05-end` only to run these programs, and return with `git switch ch05-start` (section 5.1). `scripts/review.ts` and `scripts/notes.ts` need neither Orca nor a key: the first reads git, the second the recording in `replay/`. `ch05/page.sh` needs a terminal of an Orca workspace, because it uses the `orca` command and the workspace's own browser. The exercises are in `solutions/`, one folder up, and `tests/ch05-*.test.ts` run the ones that can run offline.

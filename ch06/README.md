@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | `scripts/merge-plan.ts` | 6.1 | 6.1 | Before you merge: the files each unmerged branch changed, and the files more than one of them changed | `node scripts/merge-plan.ts mine` (or `ch06-base`; the base is required) |
 | `ch06/conflict-demo.ts` | 6.2 | 6.3 | Two branches add a route at the same spot: the first merges, the second conflicts, and keeping both resolves it | `node ch06/conflict-demo.ts` |
-| `.githooks/pre-commit` | 6.3 | 6.4 | Refuses a commit whose staged lines end in a space or still hold a conflict marker | `git config core.hooksPath .githooks` |
+| `.githooks/pre-commit` | 6.3 | 6.4 | Refuses a commit whose staged lines end in a space or still hold a conflict marker | `git config core.hooksPath .githooks` (on `mine`, first `git checkout ch06-end -- .githooks` and commit it) |
 | `ch06/hook-demo.ts` | 6.4 | 6.4 | The hook at work in a temporary repository: refused twice, then let through | `node ch06/hook-demo.ts` |
 | `scripts/make-remote.sh` | 6.5 | 6.7 | A bare repository beside your clone as `origin` (written as an absolute path, so every Orca workspace reaches it), with `main` pushed to it; the old `origin` is kept as `book` | `sh scripts/make-remote.sh` |
 

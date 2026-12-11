@@ -5,25 +5,23 @@ import { createServer } from 'node:http'
 import type { IncomingMessage, Server, ServerResponse } from 'node:http'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { booksByAuthor } from './author-books.ts'
 import { todayIso } from './dates.ts'
 import { booksCsv } from './export.ts'
 import { fines } from './fines.ts'
 import { homePage } from './pages.ts'
 import { LendingError, LOAN_DAYS, lend, overdue, returnBook } from './loans.ts'
 import { loadBooks, loadLoans, loadMembers, saveLoans } from './store.ts'
-
 const json = (response: ServerResponse, status: number, body: unknown): void => {
   response.writeHead(status, { 'content-type': 'application/json; charset=utf-8' })
   response.end(`${JSON.stringify(body, null, 2)}\n`)
 }
-
 async function readBody(request: IncomingMessage): Promise<Record<string, unknown>> {
   const chunks: Buffer[] = []
   for await (const chunk of request) chunks.push(chunk as Buffer)
   const text = Buffer.concat(chunks).toString('utf8').trim()
   return text ? JSON.parse(text) as Record<string, unknown> : {}
 }
-
 /** One request: the page, the health check, the lists, a loan made or returned, or a 404. Errors from the loan functions become 409s. */
 export async function handle(request: IncomingMessage, response: ServerResponse): Promise<void> {
   const url = new URL(request.url ?? '/', 'http://localhost')
@@ -60,6 +58,17 @@ export async function handle(request: IncomingMessage, response: ServerResponse)
       return
     }
     // endregion
+    // region: author-books
+    if (request.method === 'GET' && url.pathname === '/books/search') {
+      const author = url.searchParams.get('author')
+      if (author === null || author.trim() === '') {
+        json(response, 400, { error: 'missing author' })
+        return
+      }
+      json(response, 200, booksByAuthor(loadBooks(), author))
+      return
+    }
+    // endregion
     // region: lists
     if (request.method === 'GET' && (url.pathname === '/books' || url.pathname === '/loans' || url.pathname === '/members')) {
       const table = url.pathname.slice(1)
@@ -90,7 +99,6 @@ export async function handle(request: IncomingMessage, response: ServerResponse)
     throw error
   }
 }
-
 /** A server on a port of the operating system's choosing, or on `port` when the starter names one. */
 export function startServer(port = 0): Promise<{ server: Server; port: number; close: () => Promise<void> }> {
   const server = createServer(handle)

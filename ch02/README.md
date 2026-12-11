@@ -16,4 +16,4 @@ Added `GET /health` and its test via TDD:
 **GREEN** — added the route, then all tests passed.
 ```
 
-The agent's work needs Orca and a key; the script in Listing 2.1 needs only the key. Everything else runs offline: `node scripts/seed.ts` writes the starting records and `npm test` runs the 25 tests without a key. The exercises of this chapter are in `solutions/`, one folder up, and `tests/ch02-solutions.test.ts` runs the two that can run offline.
+The agent's work needs Orca and a key; the script in Listing 2.1 needs only the key. Everything else runs offline: `node scripts/seed.ts` writes the starting records and `npm test` runs the 31 tests of `ch02-end` without a key. The exercises of this chapter are in `solutions/`, one folder up, and `tests/ch02-solutions.test.ts` runs the two that can run offline.

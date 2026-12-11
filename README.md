@@ -17,7 +17,7 @@ The project itself has **no dependencies**: nothing to install, no lockfile. The
 
 ```text
 node scripts/seed.ts     # writes the starting records to data/ (ten books, four members, six loans)
-npm test                 # 104 tests, offline, no key
+npm test                 # 114 tests, offline, no key
 node src/server.ts       # the register on http://127.0.0.1:3000 (PORT to change it)
 ```
 
@@ -31,17 +31,19 @@ The first two need nothing but Node. The third opens nothing by itself; point a 
 | Records | `src/store.ts` | Books, members, and loans as three JSON files in `data/` |
 | Loans | `src/loans.ts` | Lend, return, and list what is overdue, with the date passed in |
 | Home page | `src/pages.ts` | What is overdue right now, as one HTML table |
-| Server | `src/server.ts` | `node:http`: `GET /`, `GET /health`, `GET /books`, `GET /books.csv`, `GET /loans`, `GET /loans/overdue`, `GET /loans/fines`, `GET /members`, `POST /loans`, `POST /returns` |
+| Server | `src/server.ts` | `node:http`: `GET /`, `GET /health`, `GET /books`, `GET /books.csv`, `GET /books/search`, `GET /loans`, `GET /loans/overdue`, `GET /loans/fines`, `GET /members`, `POST /loans`, `POST /returns` |
 
-Agents add to it as the book goes: the `health` endpoint in chapter 2, the overdue endpoint, the CSV export, and the home page's Days out column in chapter 3, fines and the member loan limit in chapter 5. Each chapter ends with a git tag (`ch01-end`, `ch02-end`, `ch03-end`, …) that shows the project as it stood. The book has you make a local branch at a tag (`git switch -c ch03-start ch02-end`) before you start from it.
+Agents add to it as the book goes: the `health` endpoint in chapter 2, the overdue endpoint, the CSV export, and the home page's Days out column in chapter 3, fines and the member loan limit in chapter 5, the search by author in chapter 7. Each chapter ends with a git tag (`ch01-end`, `ch02-end`, `ch03-end`, …) that shows the project as it stood. The book has you make a local branch at a tag (`git switch -c ch03-start ch02-end`) before you start from it.
 
 ## Starting tags
 
-Besides the `chNN-end` tags, one tag marks a starting point that is not the end of the previous chapter. The chapter tells you when to use it.
+Besides the `chNN-end` tags, three tags mark a starting point that is not the end of the previous chapter. The chapter tells you when to use each.
 
 | Tag | What it is for |
 |---|---|
 | `ch06-base` | Chapter 6: the project with the six jobs of chapters 2 to 5 taken out again, as six `feature/*` branches to merge one by one. |
+| `ch07-before` | Chapter 7: the project before the instruction files, where the agent's search job starts. |
+| `ch07-rules` | Chapter 7: the project with `AGENTS.md` and the skill in place, for the second run of the same job. |
 
 ## Chapters
 
@@ -53,6 +55,7 @@ Besides the `chNN-end` tags, one tag marks a starting point that is not the end 
 | 4 | `ch04/` | `scripts/env-names.sh` and its test: which environment variables the agent can see (names only, never values); `permission-check.sh`, one prompt put to the agent in a named permission mode. |
 | 5 | `ch05/` | `scripts/review.ts`, `scripts/notes.ts` (reads `replay/notes.json`), `ch05/page.sh`: the review, the notes sent back, and a page read in the browser of the workspace. |
 | 6 | `ch06/` | `scripts/merge-plan.ts`, two demos in a temporary repository (a conflict, the hook), `.githooks/pre-commit`, and `scripts/make-remote.sh`: what may conflict, the hook, and a local bare repository as the remote. |
+| 7 | `ch07/` | `AGENTS.md` and the skill `.agents/skills/add-endpoint/SKILL.md` (both at the repository root), three scripts that show which of them reach the agent, and the `defaultTabs` region of `orca.yaml`. |
 
 ## Versions and errata
 

@@ -1,6 +1,6 @@
 # Exercise 2 of chapter 5: look at the page, not only at the code
 
-In a terminal of a workspace made from `ch04-end`, start the application and read the home page in the browser of that workspace. The script comes from the clone, by its path. The run we made, with its output cut after the first row of the table:
+In a terminal of a workspace made from `ch05-start` (our recording used `ch04-end`, the same commit), start the application and read the home page in the browser of that workspace. The script comes from the clone, by its path. The run we made, with its output cut after the first row of the table:
 
     $ sh ~/books-orca/ch05/page.sh 3056 /
     ShelfOtter listens on http://127.0.0.1:3056

@@ -1,5 +1,5 @@
 // What an agent sees of a project's skills up front: a name and a description.
-// Book: Chapter 7, section 7.3
+// Book: Chapter 7, section 7.4
 // Run: node ch07/skill-catalog.ts [project root]   (default: here)
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
