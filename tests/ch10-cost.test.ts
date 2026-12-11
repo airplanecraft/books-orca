@@ -1,10 +1,11 @@
 // The cost of one recorded session: the price by the hour, and the sums over the answers.
-// Book: Chapter 10, section 10.10
+// Book: Chapter 10, section 10.5
 // Run: node --test 'tests/*.test.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { answersOf, costOf, isPeak, total } from '../scripts/cost.ts'
@@ -22,7 +23,7 @@ test('peak hours are the two morning windows of UTC on weekdays', () => {
   assert.equal(isPeak(new Date('2026-12-12T03:00:00Z')), false)
 })
 
-test('an answer costs its cache reads at a sixth of the miss price, and half of that off-peak', () => {
+test('an answer costs its cache reads at a fiftieth of the miss price, and half of that off-peak', () => {
   const usage = { inputTokens: 1_000_000, outputTokens: 1_000_000, cacheReadTokens: 1_000_000, cacheWriteTokens: 0 }
   assert.equal(costOf(usage, true), 0.006 + 0.3 + 1.2)
   assert.equal(costOf(usage, false), (0.006 + 0.3 + 1.2) / 2)
@@ -45,4 +46,14 @@ test('the script prints the answers of the recorded session and the two totals',
   assert.equal(run.status, 0, run.stderr)
   assert.match(run.stdout, /model deepseek-flash, 6 answers/)
   assert.match(run.stdout, /cost by the hour of each answer: US\$[\d.]+; all off-peak it would be US\$[\d.]+/)
+  assert.doesNotMatch(run.stdout, /^note:/m)
+})
+
+test('a session on a model other than flash gets a note that the prices are flash prices', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ch10-cost-'))
+  const file = join(dir, 'pro.jsonl')
+  writeFileSync(file, text.replace('"model": "deepseek-flash"', '"model": "deepseek-v4-pro"'))
+  const run = spawnSync(process.execPath, ['scripts/cost.ts', file], { cwd: CODE_DIR, encoding: 'utf8' })
+  assert.equal(run.status, 0, run.stderr)
+  assert.match(run.stdout, /^note: the prices are deepseek-flash's; this session asked for deepseek-v4-pro$/m)
 })

@@ -17,7 +17,7 @@ The project itself has **no dependencies**: nothing to install, no lockfile. The
 
 ```text
 node scripts/seed.ts     # writes the starting records to data/ (ten books, four members, six loans)
-npm test                 # 153 tests, offline, no key
+npm test                 # 162 tests, offline, no key
 node src/server.ts       # the register on http://127.0.0.1:3000 (PORT to change it)
 ```
 
@@ -59,6 +59,7 @@ Besides the `chNN-end` tags, four tags mark a starting point that is not the end
 | 7 | `ch07/` | `AGENTS.md` and the skill `.agents/skills/add-endpoint/SKILL.md` (both at the repository root), three scripts that show which of them reach the agent, and the `defaultTabs` region of `orca.yaml`. |
 | 8 | `ch08/` | `scripts/board.ts`, `scripts/wait-for-agent.ts`, and the recorded Orca CLI output in `replay/`. |
 | 9 | `ch09/` | Three task briefs, `ch09/brief-overlap.ts`, `src/routes.ts`, and `scripts/team.ts`: you as the coordinator, one Run, three tasks, a decision gate, three workers. |
+| 10 | `ch10/` | `scripts/cost.ts`, `ch10/spend-table.ts`, `ch10/memory.ts`: the spend from the session logs at peak and off-peak prices, a table of several sessions, and the memory of Orca and your workspaces. |
 
 ## Versions and errata
 

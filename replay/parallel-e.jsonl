@@ -1,0 +1,3 @@
+{"type":"request/context","seq":13,"time":1796940709566,"data":{"provider":"deepseek-official","model":"deepseek-v4-flash"}}
+{"type":"assistant/message","seq":16,"time":1796940711596,"data":{"usage":{"inputTokens":1633,"outputTokens":132,"cacheReadTokens":6144,"cacheWriteTokens":0,"totalTokens":7909}}}
+{"type":"assistant/message","seq":24,"time":1796940712692,"data":{"usage":{"inputTokens":198,"outputTokens":8,"cacheReadTokens":7808,"cacheWriteTokens":0,"totalTokens":8014}}}

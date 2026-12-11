@@ -1,0 +1,4 @@
+{"type":"request/context","seq":13,"time":1796940706485,"data":{"provider":"deepseek-official","model":"deepseek-v4-flash"}}
+{"type":"assistant/message","seq":16,"time":1796940707968,"data":{"usage":{"inputTokens":1631,"outputTokens":86,"cacheReadTokens":6144,"cacheWriteTokens":0,"totalTokens":7861}}}
+{"type":"assistant/message","seq":24,"time":1796940726216,"data":{"usage":{"inputTokens":9016,"outputTokens":202,"cacheReadTokens":7808,"cacheWriteTokens":0,"totalTokens":17026}}}
+{"type":"assistant/message","seq":32,"time":1796940727661,"data":{"usage":{"inputTokens":144,"outputTokens":15,"cacheReadTokens":16896,"cacheWriteTokens":0,"totalTokens":17055}}}

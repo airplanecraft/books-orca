@@ -1,0 +1,546 @@
+{
+ "id": "fdb9091e-e773-43c3-bf57-8eb314d62df9",
+ "ok": true,
+ "result": {
+  "app": {
+   "main": {
+    "cpu": 0.3575014157698121,
+    "memory": 361384816
+   },
+   "renderer": {
+    "cpu": 0.17632623419346227,
+    "memory": 342476768
+   },
+   "other": {
+    "cpu": 23.00124565691166,
+    "memory": 565681480
+   },
+   "cpu": 23.535073306874935,
+   "memory": 1269543064,
+   "history": [
+    1109716256,
+    1182363080,
+    1165847792,
+    1162603760,
+    1136078064,
+    1136471280,
+    1136651504,
+    1139748080,
+    1139584240,
+    1256648376,
+    1266970320,
+    1291530248,
+    1301770416,
+    1265266648,
+    1261842536,
+    1258664040,
+    1248833640,
+    1240395760,
+    1235644400,
+    1209069216,
+    1205202592,
+    1207692960,
+    1215000200,
+    1205497528,
+    1203383848,
+    1199992360,
+    1195912744,
+    1188851192,
+    1186164216,
+    1181920760,
+    1181953528,
+    1181707768,
+    1181887992,
+    1183903224,
+    1184574968,
+    1244737304,
+    1244491640,
+    1248817016,
+    1251192792,
+    1248505744,
+    1249243024,
+    1248374672,
+    1268773064,
+    1267544264,
+    1269543064
+   ]
+  },
+  "worktrees": [
+   {
+    "worktreeId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/books-orca",
+    "worktreeName": "books-orca",
+    "repoId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+    "repoName": "books-orca",
+    "cpu": 0,
+    "memory": 11436392,
+    "sessions": [
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/books-orca@@813a2569",
+      "paneKey": "dcf40d49-f30f-47d6-801e-b1c1304993a0:d261664c-1ead-4e47-8345-322f09fee617",
+      "pid": 67685,
+      "cpu": 0,
+      "memory": 11436392
+     }
+    ],
+    "history": [
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11436392,
+     11420008,
+     11436392,
+     11436392,
+     11436392
+    ]
+   },
+   {
+    "worktreeId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-a",
+    "worktreeName": "watch-a",
+    "repoId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+    "repoName": "books-orca",
+    "cpu": 0,
+    "memory": 387003104,
+    "sessions": [
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-a@@f095d295",
+      "paneKey": "4ea32a18-6e70-454a-a2cf-a297e0d4df06:96473c73-e476-4f43-b6ab-f7d49f9a73cd",
+      "pid": 60786,
+      "cpu": 0,
+      "memory": 11485544
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-a@@a84545b1",
+      "paneKey": "10a9e3c2-2d52-401f-84ec-05267ef5a246:b3baf578-df01-4f51-95d2-9ea526a0f6bb",
+      "pid": 60788,
+      "cpu": 0,
+      "memory": 153418008
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-a@@719ae13d",
+      "paneKey": "cfb1a411-3da7-45d1-b645-867dd85b5901:b92e47a3-35f1-414e-86b1-8583843393f1",
+      "pid": 60791,
+      "cpu": 0,
+      "memory": 11534696
+     }
+    ],
+    "chats": [
+     {
+      "agentSessionId": "c779fae1-99c4-47e3-b747-e1403f1fbe25",
+      "agent": "dsh",
+      "name": "Run npm test once. Reply with only the three…",
+      "cpu": 0,
+      "memory": 210564856
+     }
+    ],
+    "history": [
+     633791272,
+     809114952,
+     1012147792,
+     930447184,
+     435483360,
+     432255712,
+     410694344,
+     386904776,
+     386904776,
+     386904776,
+     386904776,
+     386904776,
+     386904776,
+     386904776,
+     386904776,
+     386904776,
+     386937568,
+     386937568,
+     386953952,
+     386953952,
+     386970336,
+     386970336,
+     386970336,
+     386986720,
+     386986720,
+     386986720,
+     386986720,
+     386986720,
+     386986720,
+     386986720,
+     387003104,
+     387003104,
+     386953952,
+     387003104,
+     387003104,
+     387003104
+    ]
+   },
+   {
+    "worktreeId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-b",
+    "worktreeName": "watch-b",
+    "repoId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+    "repoName": "books-orca",
+    "cpu": 0,
+    "memory": 404765184,
+    "sessions": [
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-b@@0b2711cf",
+      "paneKey": "2c6c2cd0-adca-4fcd-bf33-ddb029a4e2d6:fe14cefc-af72-4361-82e4-4ab00a52d032",
+      "pid": 62391,
+      "cpu": 0,
+      "memory": 11534696
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-b@@3e186130",
+      "paneKey": "9f42b6a4-378f-4b74-bcf8-b78d0b67db46:54f74c58-beb5-4ad5-a286-655c3af795f6",
+      "pid": 62403,
+      "cpu": 0,
+      "memory": 180715696
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-b@@8b099b96",
+      "paneKey": "98b42321-9927-43d6-9dbf-9aec002c44c6:641a3755-0c69-4fe4-9dc0-22f666e29b0e",
+      "pid": 62439,
+      "cpu": 0,
+      "memory": 11551080
+     }
+    ],
+    "chats": [
+     {
+      "agentSessionId": "6c3aeaca-765a-4c0d-ae08-f83473f4e401",
+      "agent": "dsh",
+      "name": "Run wc -l src/*.ts once. Reply on one line with…",
+      "cpu": 0,
+      "memory": 200963712
+     }
+    ],
+    "history": [
+     463062136,
+     677424936,
+     996705472,
+     485276280,
+     478181864,
+     471824872,
+     461568488,
+     433469928,
+     433486312,
+     430340584,
+     430389784,
+     404666880,
+     404683264,
+     404683264,
+     404683264,
+     404699648,
+     404699648,
+     404716032,
+     404716032,
+     404716032,
+     404732416,
+     404732416,
+     404748800,
+     404748800,
+     404748800,
+     404748800,
+     404748800,
+     404748800,
+     404765184,
+     404765184,
+     404765184,
+     404765184,
+     404765184,
+     404765184,
+     404765184,
+     404765184
+    ]
+   },
+   {
+    "worktreeId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-c",
+    "worktreeName": "watch-c",
+    "repoId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+    "repoName": "books-orca",
+    "cpu": 0,
+    "memory": 405305520,
+    "sessions": [
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-c@@413ec5fe",
+      "paneKey": "f7ec4120-94d8-4e48-8047-112669b6768a:1f3ea86f-bb38-41b0-b626-d7a260aafb92",
+      "pid": 63956,
+      "cpu": 0,
+      "memory": 11665792
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-c@@a4865614",
+      "paneKey": "6ffd917f-f64d-418c-abf7-76446f61c1d7:c1756ea7-0c82-44e3-8229-d8ea9040c645",
+      "pid": 63987,
+      "cpu": 0,
+      "memory": 181158088
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-c@@acd397d6",
+      "paneKey": "cf800802-f583-4061-b21b-6138f051f96b:c170b630-d6f3-442b-b1ef-1448ff26c5fc",
+      "pid": 64027,
+      "cpu": 0,
+      "memory": 11567464
+     }
+    ],
+    "chats": [
+     {
+      "agentSessionId": "4b0ebb7a-1d61-43a9-bf06-9fd4b261d9f0",
+      "agent": "dsh",
+      "name": "Read src/routes.ts. Reply with the routes in…",
+      "cpu": 0,
+      "memory": 200914176
+     }
+    ],
+    "history": [
+     33390976,
+     790783000,
+     1001247200,
+     628402232,
+     628402232,
+     477100208,
+     470251696,
+     452704432,
+     435845296,
+     431880368,
+     431896752,
+     405190832,
+     405207216,
+     405207216,
+     405207216,
+     405223600,
+     405223600,
+     405239984,
+     405239984,
+     405239984,
+     405256368,
+     405256368,
+     405272752,
+     405272752,
+     405272752,
+     405272752,
+     405272752,
+     405289136,
+     405289136,
+     405289136,
+     405289136,
+     405289136,
+     405289136,
+     405289136,
+     405289136,
+     405305520
+    ]
+   },
+   {
+    "worktreeId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-d",
+    "worktreeName": "watch-d",
+    "repoId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+    "repoName": "books-orca",
+    "cpu": 85,
+    "memory": 992021208,
+    "sessions": [
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-d@@60d908c2",
+      "paneKey": "5850f89f-a9b4-4a27-b39f-6b9c8742f997:29f80b86-15e4-4761-9727-666ee0e9c1c9",
+      "pid": 11062,
+      "cpu": 0,
+      "memory": 11714920
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-d@@dc94f175",
+      "paneKey": "a06105b6-7e39-4e60-b13e-2808eca3eff4:ab1ec501-d3a0-406b-8484-e74bfcdfdcbd",
+      "pid": 11064,
+      "cpu": 0,
+      "memory": 178370768
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-d@@593ce7a0",
+      "paneKey": "d43d092c-b211-4200-a711-9eb323267c53:eda5d9ce-305f-4958-9716-8a62d5f1d18f",
+      "pid": 11067,
+      "cpu": 0,
+      "memory": 11747688
+     }
+    ],
+    "chats": [
+     {
+      "agentSessionId": "3b839887-f36b-4b1e-9121-190673b896b3",
+      "agent": "dsh",
+      "name": "Run npm test once. Reply with only the three…",
+      "cpu": 85,
+      "memory": 790187832
+     }
+    ],
+    "history": [
+     630550448,
+     615303088,
+     727992152,
+     1024835936,
+     1034215144,
+     1019055888,
+     900724280,
+     635285096,
+     609823808,
+     992021208
+    ]
+   },
+   {
+    "worktreeId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-e",
+    "worktreeName": "watch-e",
+    "repoId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+    "repoName": "books-orca",
+    "cpu": 76.9,
+    "memory": 1130701096,
+    "sessions": [
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-e@@fde8fe36",
+      "paneKey": "b54b521c-d61e-4d55-8fce-7c7d05e11484:999fa017-84fc-4fe9-a6b2-78a061bff420",
+      "pid": 12511,
+      "cpu": 0,
+      "memory": 11698560
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-e@@b96ce024",
+      "paneKey": "79ea89b0-27f0-43d1-ae99-70b4cc8b17b9:e18778bd-f3f9-48d4-8f2e-48ed8bb690c3",
+      "pid": 12559,
+      "cpu": 73.2,
+      "memory": 716961824
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-e@@90db8b81",
+      "paneKey": "83448918-ef34-4611-a0c2-088773f72171:820df255-4fa7-441e-bd54-3124c3509404",
+      "pid": 12586,
+      "cpu": 0,
+      "memory": 11764096
+     }
+    ],
+    "chats": [
+     {
+      "agentSessionId": "f38820ba-e860-4ec7-bb19-6527eb9a2436",
+      "agent": "dsh",
+      "name": "Run wc -l src/*.ts once. Reply on one line with…",
+      "cpu": 3.7,
+      "memory": 390276616
+     }
+    ],
+    "history": [
+     41469056,
+     555525520,
+     580723680,
+     686589488,
+     535607376,
+     655971704,
+     1004385080,
+     1099620216,
+     1035669120,
+     1130701096
+    ]
+   },
+   {
+    "worktreeId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-f",
+    "worktreeName": "watch-f",
+    "repoId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+    "repoName": "books-orca",
+    "cpu": 75.20000000000002,
+    "memory": 1034802352,
+    "sessions": [
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-f@@c8b13a62",
+      "paneKey": "6b31efd3-69f3-4ec2-8d50-fcca8693c865:b42b0b71-3b5a-4d7e-923e-9594605a23d5",
+      "pid": 14168,
+      "cpu": 0,
+      "memory": 11682176
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-f@@0549e09d",
+      "paneKey": "74cf7a61-20b4-4512-b87a-b7c00b5a8e69:9f16489e-50c3-4b79-91f8-09dbb687aba8",
+      "pid": 14221,
+      "cpu": 52.60000000000001,
+      "memory": 656125608
+     },
+     {
+      "sessionId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/watch-f@@5868ef1c",
+      "paneKey": "400eefc5-6feb-436a-b0dd-d9b1c9e785c5:606c6076-d485-4eaa-a1b7-573fc1dd811e",
+      "pid": 14248,
+      "cpu": 0,
+      "memory": 11764072
+     }
+    ],
+    "chats": [
+     {
+      "agentSessionId": "d7fe32ca-61ce-494f-8378-be0eb5b45c1f",
+      "agent": "dsh",
+      "name": "Read src/routes.ts. Reply with the routes in…",
+      "cpu": 22.6,
+      "memory": 355230496
+     }
+    ],
+    "history": [
+     48630016,
+     65441488,
+     493175328,
+     713364424,
+     692358960,
+     706288288,
+     1061978440,
+     1069702720,
+     1034802352
+    ]
+   }
+  ],
+  "unattributedTerminalCount": 0,
+  "agentProcesses": {
+   "cpu": 111.30000000000001,
+   "memory": 2148137688
+  },
+  "host": {
+   "totalMemory": 34359738368,
+   "freeMemory": 152715264,
+   "availableMemory": 11682311045,
+   "availableMemorySource": "memory-pressure",
+   "usedMemory": 22677427323,
+   "memoryUsagePercent": 66.00000000034925,
+   "cpuCoreCount": 10,
+   "loadAverage1m": 55.19970703125
+  },
+  "processMemoryMetric": "footprint",
+  "totalCpu": 260.635073306875,
+  "totalMemory": 5646948776,
+  "collectedAt": 1796940710298
+ },
+ "_meta": {
+  "runtimeId": "91e53f11-2cf9-4f74-be66-bff6bb1a268b"
+ }
+}
