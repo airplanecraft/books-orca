@@ -17,7 +17,7 @@ The project itself has **no dependencies**: nothing to install, no lockfile. The
 
 ```text
 node scripts/seed.ts     # writes the starting records to data/ (ten books, four members, six loans)
-npm test                 # 38 tests, offline, no key
+npm test                 # 43 tests, offline, no key
 node src/server.ts       # the register on http://127.0.0.1:3000 (PORT to change it)
 ```
 
@@ -42,6 +42,7 @@ Agents add to it as the book goes: the `health` endpoint in chapter 2, the overd
 | 1 | `ch01/` | Two small programs without Orca: a temporary repository with two worktrees, and two folders editing the same file name without touching each other. |
 | 2 | `ch02/` | `hello-dsh.sh`, the first run of the agent outside Orca, and the `health` region of `src/server.ts` that the agent writes in chapter 2. |
 | 3 | `ch03/` | `orca.yaml`, `.worktreeinclude`, `src/server.ts` (the overdue route), `src/export.ts`, and `src/pages.ts`: the setup script, the overdue endpoint, the CSV export, and the Days out column. |
+| 4 | `ch04/` | `scripts/env-names.sh` and its test: which environment variables the agent can see (names only, never values); `permission-check.sh`, one prompt put to the agent in a named permission mode. |
 
 ## Versions and errata
 
