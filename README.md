@@ -17,7 +17,7 @@ The project itself has **no dependencies**: nothing to install, no lockfile. The
 
 ```text
 node scripts/seed.ts     # writes the starting records to data/ (ten books, four members, six loans)
-npm test                 # 188 tests, offline, no key
+npm test                 # 192 tests, offline, no key
 node src/server.ts       # the register on http://127.0.0.1:3000 (PORT to change it)
 ```
 

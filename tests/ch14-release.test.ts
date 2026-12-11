@@ -1,5 +1,5 @@
 // The pre-release check on this repository, and on the rules it applies.
-// Book: Chapter 14, section 14.9
+// Book: Chapter 14, section 14.6
 // Run: node --test 'tests/*.test.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'

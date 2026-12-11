@@ -5,7 +5,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
-// region: checks
+// region: rules
 export interface Line { ok: boolean; name: string; found: string }
 
 /** Every file under the repository, with the folders a reader never gets left out. */
@@ -36,6 +36,9 @@ export function missingTags(have: string[], chapters: number): string[] {
   return Array.from({ length: chapters }, (_, i) => `ch${String(i + 1).padStart(2, '0')}-end`).filter((tag) => !have.includes(tag))
 }
 
+// endregion
+
+// region: run
 /** The five checks. `root` is the repository, `here` the folder to run the tests in. */
 export function releaseCheck(root = '.', chapters = 13): Line[] {
   const files = filesOf(root)
