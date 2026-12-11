@@ -17,7 +17,7 @@ The project itself has **no dependencies**: nothing to install, no lockfile. The
 
 ```text
 node scripts/seed.ts     # writes the starting records to data/ (ten books, four members, six loans)
-npm test                 # 177 tests, offline, no key
+npm test                 # 188 tests, offline, no key
 node src/server.ts       # the register on http://127.0.0.1:3000 (PORT to change it)
 ```
 
@@ -61,6 +61,7 @@ Besides the `chNN-end` tags, four tags mark a starting point that is not the end
 | 9 | `ch09/` | Three task briefs, `ch09/brief-overlap.ts`, `src/routes.ts`, and `scripts/team.ts`: you as the coordinator, one Run, three tasks, a decision gate, three workers. |
 | 10 | `ch10/` | `scripts/cost.ts`, `ch10/spend-table.ts`, `ch10/memory.ts`: the spend from the session logs at peak and off-peak prices, a table of several sessions, and the memory of Orca and your workspaces. |
 | 11 | `ch11/` | `automations/nightly-tests.md`, `scripts/weekday.sh` and `ch11/runs.ts`: the scheduled prompt, its precheck, and the run history as a table. |
+| 12 | `ch12/` | `bot/OtterKeeper/SOUL.md`, `ch12/soul.ts` and `ch12/draft-soul.md`: the bot's soul, a check that its rules are stated, and a weak soul to try the check on. |
 
 ## Versions and errata
 
