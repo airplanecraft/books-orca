@@ -23,6 +23,20 @@ test('the books list is JSON', async () => {
   assert.deepEqual((await response.json() as Array<{ id: string }>).map((book) => book.id), ['b1', 'b2'])
 })
 
+// region: export-test
+test('the books list as CSV has a header row and one line per book', async () => {
+  const response = await get('/books.csv')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type') ?? '', /text\/csv/)
+  assert.equal(await response.text(), [
+    'id,title,author',
+    'b1,The Shipping News,Annie Proulx',
+    'b2,Plainwater,Anne Carson',
+    '',
+  ].join('\n'))
+})
+// endregion
+
 test('a loan is made with a POST and shows up in the list', async () => {
   const made = await post('/loans', { bookId: 'b1', memberId: 'm1' })
   assert.equal(made.status, 201)
