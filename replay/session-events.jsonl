@@ -1,0 +1,7 @@
+{"type": "request/context", "seq": 12, "time": 1796749935444, "data": {"provider": "deepseek-official", "model": "deepseek-flash"}}
+{"type": "assistant/message", "seq": 18, "time": 1796749937924, "data": {"usage": {"inputTokens": 1381, "outputTokens": 151, "cacheReadTokens": 5504, "cacheWriteTokens": 0, "totalTokens": 7036}}}
+{"type": "assistant/message", "seq": 26, "time": 1796749940497, "data": {"usage": {"inputTokens": 272, "outputTokens": 302, "cacheReadTokens": 6912, "cacheWriteTokens": 0, "totalTokens": 7486}}}
+{"type": "assistant/message", "seq": 32, "time": 1796749942651, "data": {"usage": {"inputTokens": 179, "outputTokens": 130, "cacheReadTokens": 7424, "cacheWriteTokens": 0, "totalTokens": 7733}}}
+{"type": "assistant/message", "seq": 38, "time": 1796749946498, "data": {"usage": {"inputTokens": 247, "outputTokens": 351, "cacheReadTokens": 7552, "cacheWriteTokens": 0, "totalTokens": 8150}}}
+{"type": "assistant/message", "seq": 46, "time": 1796749951568, "data": {"usage": {"inputTokens": 161, "outputTokens": 548, "cacheReadTokens": 8064, "cacheWriteTokens": 0, "totalTokens": 8773}}}
+{"type": "assistant/message", "seq": 56, "time": 1796749954419, "data": {"usage": {"inputTokens": 178, "outputTokens": 415, "cacheReadTokens": 8704, "cacheWriteTokens": 0, "totalTokens": 9297}}}

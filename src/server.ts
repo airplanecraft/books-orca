@@ -7,6 +7,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { todayIso } from './dates.ts'
 import { booksCsv } from './export.ts'
+import { fines } from './fines.ts'
 import { homePage } from './pages.ts'
 import { LendingError, LOAN_DAYS, lend, overdue, returnBook } from './loans.ts'
 import { loadBooks, loadLoans, loadMembers, saveLoans } from './store.ts'
@@ -40,6 +41,12 @@ export async function handle(request: IncomingMessage, response: ServerResponse)
     if (request.method === 'GET' && url.pathname === '/loans/overdue') {
       const days = Number(url.searchParams.get('days') ?? LOAN_DAYS)
       json(response, 200, overdue(loadLoans(), today, days))
+      return
+    }
+    // endregion
+    // region: fines
+    if (request.method === 'GET' && url.pathname === '/loans/fines') {
+      json(response, 200, fines(loadLoans(), today))
       return
     }
     // endregion

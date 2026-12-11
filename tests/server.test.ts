@@ -14,6 +14,7 @@ test('the home page is HTML and says how many loans are overdue', async () => {
   const html = await response.text()
   assert.match(html, /ShelfOtter/)
   assert.match(html, /0 loan\(s\) out past 14 days/)
+  assert.doesNotMatch(html, /region:/) // a marker of the book's listings must not reach the page (chapter 5)
 })
 
 test('the books list is JSON', async () => {

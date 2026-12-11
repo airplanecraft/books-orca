@@ -8,6 +8,11 @@ import type { Book, Loan, Member } from './store.ts'
 
 const escapeHtml = (text: string): string => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
+/** The head of the table, with its last column: how many days each loan has been out. */
+// region: days-out-header
+const tableHead = '<table><thead><tr><th>Title</th><th>Author</th><th>Borrower</th><th>Due</th><th>Days late</th><th>Days out</th></tr></thead>'
+// endregion
+
 /** The home page: every overdue loan with the book, the borrower, and how many days late it is. */
 export function homePage(books: Book[], members: Member[], loans: Loan[], today: string): string {
   const name = loadLibraryName()
@@ -28,11 +33,7 @@ export function homePage(books: Book[], members: Member[], loans: Loan[], today:
 </head><body>
 <h1>${escapeHtml(name)} · overdue right now</h1>
 <p>${late.length} loan(s) out past ${LOAN_DAYS} days, on ${today}.</p>
-<table><thead><tr><th>Title</th><th>Author</th><th>Borrower</th><th>Due</th><th>Days late</th>
-// region: days-out-header
-<th>Days out</th>
-// endregion
-</tr></thead>
+${tableHead}
 <tbody>${rows.join('\n')}</tbody></table>
 </body></html>`
 }

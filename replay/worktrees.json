@@ -1,0 +1,27 @@
+{
+ "result": {
+  "worktrees": [
+   {
+    "id": "84de9928-2d84-4d9a-9dcc-1d52d8350a84::~/books-orca",
+    "path": "~/work/education/.work/orca-recording/books-orca",
+    "head": "084a9a024ff372c086f184c7873430c6a3ca0e14",
+    "branch": "refs/heads/main",
+    "isMainWorktree": true,
+    "displayName": "main",
+    "workspaceStatus": "in-progress",
+    "lastActivityAt": 0
+   },
+   {
+    "id": "84de9928-2d84-4d9a-9dcc-1d52d8350a84::~/orca/workspaces/books-orca/cli-board",
+    "path": "~/orca/workspaces/books-orca/cli-board",
+    "head": "084a9a024ff372c086f184c7873430c6a3ca0e14",
+    "branch": "refs/heads/feature/cli-board",
+    "isMainWorktree": false,
+    "displayName": "cli-board",
+    "workspaceStatus": "in-progress",
+    "createdAt": 1796751363989,
+    "lastActivityAt": 1796751363989
+   }
+  ]
+ }
+}

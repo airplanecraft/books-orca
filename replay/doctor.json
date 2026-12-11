@@ -1,0 +1,63 @@
+{
+ "status": {
+  "ok": true,
+  "result": {
+   "app": {
+    "running": true
+   },
+   "runtime": {
+    "state": "ready",
+    "appVersion": "1.4.294"
+   }
+  }
+ },
+ "agent installed": {
+  "ok": true,
+  "result": {
+   "agents": [
+    {
+     "id": "claude",
+     "name": "Claude",
+     "default": false
+    },
+    {
+     "id": "pi",
+     "name": "Pi",
+     "default": false
+    },
+    {
+     "id": "dsh",
+     "name": "DeepSeek Harness",
+     "default": true
+    }
+   ]
+  }
+ },
+ "worktree list": {
+  "ok": true,
+  "result": {
+   "worktrees": [
+    {
+     "displayName": "main"
+    }
+   ]
+  }
+ },
+ "repo show": {
+  "ok": true,
+  "result": {
+   "repo": {
+    "hookSettings": {
+     "mode": "auto",
+     "setupRunPolicy": "run-by-default",
+     "setupAgentStartupPolicy": "start-immediately",
+     "scripts": {
+      "setup": "npm install",
+      "archive": ""
+     },
+     "commandSourcePolicy": "local-only"
+    }
+   }
+  }
+ }
+}

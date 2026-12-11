@@ -1,0 +1,19 @@
+{
+ "result": {
+  "agents": [
+   {
+    "orcaSessionId": "b793cdd3-f474-447a-99e0-d1ab9dfe1ea1",
+    "kind": "chat",
+    "agent": "dsh",
+    "state": "done",
+    "worktreeId": "84de9928-2d84-4d9a-9dcc-1d52d8350a84::~/orca/workspaces/books-orca/cli-board",
+    "workspace": "cli-board",
+    "repo": "books-orca",
+    "hostId": "local",
+    "title": "Reply with the single word OK and nothing else.",
+    "updatedAt": 1796751370906
+   }
+  ],
+  "truncated": false
+ }
+}

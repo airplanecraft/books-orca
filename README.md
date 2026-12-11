@@ -17,7 +17,7 @@ The project itself has **no dependencies**: nothing to install, no lockfile. The
 
 ```text
 node scripts/seed.ts     # writes the starting records to data/ (ten books, four members, six loans)
-npm test                 # 43 tests, offline, no key
+npm test                 # 89 tests, offline, no key
 node src/server.ts       # the register on http://127.0.0.1:3000 (PORT to change it)
 ```
 
@@ -31,9 +31,9 @@ The first two need nothing but Node. The third opens nothing by itself; point a 
 | Records | `src/store.ts` | Books, members, and loans as three JSON files in `data/` |
 | Loans | `src/loans.ts` | Lend, return, and list what is overdue, with the date passed in |
 | Home page | `src/pages.ts` | What is overdue right now, as one HTML table |
-| Server | `src/server.ts` | `node:http`: `GET /`, `GET /health`, `GET /books`, `GET /books.csv`, `GET /loans`, `GET /loans/overdue`, `GET /members`, `POST /loans`, `POST /returns` |
+| Server | `src/server.ts` | `node:http`: `GET /`, `GET /health`, `GET /books`, `GET /books.csv`, `GET /loans`, `GET /loans/overdue`, `GET /loans/fines`, `GET /members`, `POST /loans`, `POST /returns` |
 
-Agents add to it as the book goes: the `health` endpoint in chapter 2, the overdue endpoint, the CSV export, and the home page's Days out column in chapter 3. Each chapter ends with a git tag (`ch01-end`, `ch02-end`, `ch03-end`, …) that shows the project as it stood. The book has you make a local branch at a tag (`git switch -c ch03-start ch02-end`) before you start from it.
+Agents add to it as the book goes: the `health` endpoint in chapter 2, the overdue endpoint, the CSV export, and the home page's Days out column in chapter 3, fines and the member loan limit in chapter 5. Each chapter ends with a git tag (`ch01-end`, `ch02-end`, `ch03-end`, …) that shows the project as it stood. The book has you make a local branch at a tag (`git switch -c ch03-start ch02-end`) before you start from it.
 
 ## Chapters
 
@@ -43,6 +43,7 @@ Agents add to it as the book goes: the `health` endpoint in chapter 2, the overd
 | 2 | `ch02/` | `hello-dsh.sh`, the first run of the agent outside Orca, and the `health` region of `src/server.ts` that the agent writes in chapter 2. |
 | 3 | `ch03/` | `orca.yaml`, `.worktreeinclude`, `src/server.ts` (the overdue route), `src/export.ts`, and `src/pages.ts`: the setup script, the overdue endpoint, the CSV export, and the Days out column. |
 | 4 | `ch04/` | `scripts/env-names.sh` and its test: which environment variables the agent can see (names only, never values); `permission-check.sh`, one prompt put to the agent in a named permission mode. |
+| 5 | `ch05/` | `scripts/review.ts`, `scripts/notes.ts` (reads `replay/notes.json`), `ch05/page.sh`: the review, the notes sent back, and a page read in the browser of the workspace. |
 
 ## Versions and errata
 
