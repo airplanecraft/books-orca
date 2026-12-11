@@ -1,0 +1,15 @@
+# Book: Chapter 15, section 15.3
+- insert:
+    - id: mcp-shelf
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: shelf
+        transport: stdio
+        command: node
+        args: [ch15/shelf-mcp.ts]
+        env: {}
+        cwd: !!js process.cwd()
+        toolCallTimeoutMs: 10000
+        closeTimeoutMs: 5000
+        expandTemplates: false
+        failOnStartupError: true

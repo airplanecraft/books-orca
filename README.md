@@ -17,7 +17,7 @@ The project itself has **no dependencies**: nothing to install, no lockfile. The
 
 ```text
 node scripts/seed.ts     # writes the starting records to data/ (ten books, four members, six loans)
-npm test                 # 205 tests, offline, no key
+npm test                 # 214 tests, offline, no key
 node src/server.ts       # the register on http://127.0.0.1:3000 (PORT to change it)
 ```
 
@@ -66,6 +66,7 @@ Besides the `chNN-end` tags, five tags mark a starting point that is not the end
 | 12 | `ch12/` | `bot/OtterKeeper/SOUL.md`, `ch12/soul.ts` and `ch12/draft-soul.md`: the bot's soul, a check that its rules are stated, and a weak soul to try the check on. |
 | 13 | `ch13/` | `scripts/doctor.ts`: four checks, from "is Orca running" to "can orca.yaml scripts run", and four lines that report; four small scripts that bring a failure back or look into a log without printing what it holds. |
 | 14 | `ch14/` | `ch14/briefs/`, `ch14/brief-check.ts`, `ch14/coordinator-prompt.md`, `docs/runbook.md` and `scripts/release-check.ts`: two task briefs and a check for them, the coordinator's prompt, the run book, and the pre-release check. The monthly report the workers built is in `src/report.ts` and `src/routes.ts`. |
+| 15 | `ch15/` | `ch15/count-proxy.ts`, `ch15/shelf-mcp.ts`, `ch15/mcp.cordis.yml`, `ch15/mcp.example.json`, `ch15/pi-models.json`, `ch15/plugin-look.sh`, and `scripts/serve.sh`: a proxy that counts an agent's requests, an MCP server with one tool and the overlay that connects it to DeepSeek Harness, an `.mcp.json` example, Pi's `models.json` fragment, a read-only look at Orca's plugins, and what serving Orca with no window would run. |
 
 ## Versions and errata
 

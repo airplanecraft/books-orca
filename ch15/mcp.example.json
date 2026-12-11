@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "shelf": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["ch15/shelf-mcp.ts"]
+    }
+  }
+}
