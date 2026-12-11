@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { loadBooks, loadLoans, saveLoans, writeJson, readJson, dataDir } from '../src/store.ts'
+import { loadBooks, loadLibraryName, loadLoans, saveLoans, writeJson, readJson, dataDir } from '../src/store.ts'
 
 before(() => { process.env.DATA_DIR = mkdtempSync(join(tmpdir(), 'shelfotter-store-')) })
 
@@ -36,3 +36,12 @@ test('a file that is not JSON throws instead of pretending to be empty', () => {
   assert.throws(() => loadBooks())
 })
 
+test('the library name comes from config/local.json, and falls back to ShelfOtter', () => {
+  const previous = process.env.CONFIG_DIR
+  const dir = mkdtempSync(join(tmpdir(), 'shelfotter-config-'))
+  process.env.CONFIG_DIR = dir
+  assert.equal(loadLibraryName(), 'ShelfOtter')
+  writeFileSync(join(dir, 'local.json'), JSON.stringify({ libraryName: 'Harbor Library' }))
+  assert.equal(loadLibraryName(), 'Harbor Library')
+  process.env.CONFIG_DIR = previous
+})

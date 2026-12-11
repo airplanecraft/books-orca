@@ -23,6 +23,16 @@ export function writeJson(name: string, value: unknown): void {
   writeFileSync(join(dataDir(), name), `${JSON.stringify(value, null, 2)}\n`)
 }
 
+// region: local-config
+/** The library's display name, from a local file that is not in git; "ShelfOtter" when it is missing. */
+export function loadLibraryName(): string {
+  const dir = process.env.CONFIG_DIR ?? 'config'
+  const file = join(dir, 'local.json')
+  if (!existsSync(file)) return 'ShelfOtter'
+  return (JSON.parse(readFileSync(file, 'utf8')) as { libraryName?: string }).libraryName ?? 'ShelfOtter'
+}
+// endregion
+
 export const loadBooks = (): Book[] => readJson<Book[]>('books.json', [])
 export const loadMembers = (): Member[] => readJson<Member[]>('members.json', [])
 export const loadLoans = (): Loan[] => readJson<Loan[]>('loans.json', [])

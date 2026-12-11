@@ -22,6 +22,20 @@ test('the books list is JSON', async () => {
   assert.deepEqual((await response.json() as Array<{ id: string }>).map((book) => book.id), ['b1', 'b2'])
 })
 
+// region: export-test
+test('the books list as CSV has a header row and one line per book', async () => {
+  const response = await get('/books.csv')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type') ?? '', /text\/csv/)
+  assert.equal(await response.text(), [
+    'id,title,author',
+    'b1,The Shipping News,Annie Proulx',
+    'b2,Plainwater,Anne Carson',
+    '',
+  ].join('\n'))
+})
+// endregion
+
 test('a loan is made with a POST and shows up in the list', async () => {
   const made = await post('/loans', { bookId: 'b1', memberId: 'm1' })
   assert.equal(made.status, 201)
@@ -55,3 +69,29 @@ test('an unknown route is a 404 that names the route', async () => {
   assert.equal(response.status, 404)
   assert.match(((await response.json()) as { error: string }).error, /no route for GET \/nowhere/)
 })
+
+// region: overdue-test
+test('the overdue endpoint returns the loans past the loan period as JSON', async () => {
+  const today = todayIso()
+  writeJson('loans.json', [
+    { id: 'loan-old', bookId: 'b1', memberId: 'm1', lentOn: addDays(today, -20), returnedOn: null },
+    { id: 'loan-due', bookId: 'b2', memberId: 'm1', lentOn: addDays(today, -10), returnedOn: null },
+    { id: 'loan-back', bookId: 'b2', memberId: 'm1', lentOn: addDays(today, -40), returnedOn: addDays(today, -30) },
+  ])
+  const response = await get('/loans/overdue')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type') ?? '', /application\/json/)
+  const late = await response.json() as Array<{ id: string }>
+  assert.deepEqual(late.map((loan) => loan.id), ['loan-old'])
+})
+
+test('the overdue endpoint takes the loan period from the days query', async () => {
+  const today = todayIso()
+  writeJson('loans.json', [{ id: 'loan-10', bookId: 'b1', memberId: 'm1', lentOn: addDays(today, -10), returnedOn: null }])
+  assert.deepEqual(await (await get('/loans/overdue')).json(), [])
+  const response = await get('/loans/overdue?days=7')
+  assert.equal(response.status, 200)
+  const late = await response.json() as Array<{ id: string }>
+  assert.deepEqual(late.map((loan) => loan.id), ['loan-10'])
+})
+// endregion

@@ -6,6 +6,7 @@ import type { IncomingMessage, Server, ServerResponse } from 'node:http'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { todayIso } from './dates.ts'
+import { booksCsv } from './export.ts'
 import { homePage } from './pages.ts'
 import { LendingError, LOAN_DAYS, lend, overdue, returnBook } from './loans.ts'
 import { loadBooks, loadLoans, loadMembers, saveLoans } from './store.ts'
@@ -32,6 +33,20 @@ export async function handle(request: IncomingMessage, response: ServerResponse)
     // region: health
     if (request.method === 'GET' && url.pathname === '/health') {
       json(response, 200, { status: 'ok' })
+      return
+    }
+    // endregion
+    // region: overdue
+    if (request.method === 'GET' && url.pathname === '/loans/overdue') {
+      const days = Number(url.searchParams.get('days') ?? LOAN_DAYS)
+      json(response, 200, overdue(loadLoans(), today, days))
+      return
+    }
+    // endregion
+    // region: export
+    if (request.method === 'GET' && url.pathname === '/books.csv') {
+      response.writeHead(200, { 'content-type': 'text/csv; charset=utf-8' })
+      response.end(booksCsv(loadBooks()))
       return
     }
     // endregion
