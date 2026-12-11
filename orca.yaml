@@ -7,3 +7,11 @@ scripts:
 # An agent started in a new worktree waits until the setup above has finished.
 setupAgentStartupPolicy: wait-for-setup
 # endregion
+# region: tabs
+# The tabs a new worktree opens with. The agent you start takes the first.
+defaultTabs:
+  - title: Agent
+  - title: Tests
+    command: npm test
+    color: "#2f7d4f"
+# endregion

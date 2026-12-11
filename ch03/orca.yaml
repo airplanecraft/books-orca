@@ -1,0 +1,9 @@
+# Project defaults for Orca. Committed, so every clone gets them.
+# region: file
+scripts:
+  # What a fresh worktree lacks: the records. The seed writes them relative to today.
+  setup: |
+    node scripts/seed.mjs
+# An agent started in a new worktree waits until the setup above has finished.
+setupAgentStartupPolicy: wait-for-setup
+# endregion

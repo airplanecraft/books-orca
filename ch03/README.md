@@ -7,5 +7,6 @@
 | `src/server.ts` | 3.3 | The `overdue` region: the route the first agent added | `node src/server.ts` |
 | `src/export.ts` | 3.4 | The `books-csv` region: the CSV the second agent writes | `node --test 'tests/*.test.ts'` |
 | `src/pages.ts` | 3.5, 3.6 | The `days-out-row` and `days-out-header` regions: the column Pi added | `node src/server.ts` |
+| `ch03/orca.yaml` | — | `orca.yaml` as it stood at the end of chapter 3; chapter 7 adds a `tabs` region to the root file | (a copy, not read by Orca) |
 
 The three changes were made by agents in three workspaces, each on a branch of its own; the chapter's tag `ch03-end` holds them merged, as the book's repository does. Everything runs offline: `node scripts/seed.mjs` writes the records and `npm test` runs the 38 tests without a key. The exercises are in `solutions/`, one folder up, and `tests/ch03-solutions.test.ts` runs the ones that can run offline.
