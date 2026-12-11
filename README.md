@@ -17,7 +17,7 @@ The project itself has **no dependencies**: nothing to install, no lockfile. The
 
 ```text
 node scripts/seed.ts     # writes the starting records to data/ (ten books, four members, six loans)
-npm test                 # 192 tests, offline, no key
+npm test                 # 205 tests, offline, no key
 node src/server.ts       # the register on http://127.0.0.1:3000 (PORT to change it)
 ```
 
@@ -31,13 +31,14 @@ The first two need nothing but Node. The third opens nothing by itself; point a 
 | Records | `src/store.ts` | Books, members, and loans as three JSON files in `data/` |
 | Loans | `src/loans.ts` | Lend, return, and list what is overdue, with the date passed in |
 | Home page | `src/pages.ts` | What is overdue right now, as one HTML table |
-| Server | `src/server.ts` | `node:http`: `GET /`, `GET /health`, `GET /books`, `GET /books.csv`, `GET /books/search`, `GET /loans`, `GET /loans/overdue`, `GET /loans/fines`, `GET /members`, `POST /loans`, `POST /returns`; from `src/routes.ts`: `GET /reservations`, `POST /reservations`, `GET /reservations/page` |
+| Report | `src/report.ts` | One month at a glance: what is overdue, the fines owed, and the reservations, with the date passed in |
+| Server | `src/server.ts` | `node:http`: `GET /`, `GET /health`, `GET /books`, `GET /books.csv`, `GET /books/search`, `GET /loans`, `GET /loans/overdue`, `GET /loans/fines`, `GET /members`, `POST /loans`, `POST /returns`; from `src/routes.ts`: `GET /reservations`, `POST /reservations`, `GET /reservations/page`, `GET /reports/monthly` |
 
-Agents add to it as the book goes: the `health` endpoint in chapter 2, the overdue endpoint, the CSV export, and the home page's Days out column in chapter 3, fines and the member loan limit in chapter 5, the search by author in chapter 7, reservations in chapter 9. Each chapter ends with a git tag (`ch01-end`, `ch02-end`, `ch03-end`, …) that shows the project as it stood. The book has you make a local branch at a tag (`git switch -c ch03-start ch02-end`) before you start from it.
+Agents add to it as the book goes: the `health` endpoint in chapter 2, the overdue endpoint, the CSV export, and the home page's Days out column in chapter 3, fines and the member loan limit in chapter 5, the search by author in chapter 7, reservations in chapter 9, the monthly report in chapter 14. Each chapter ends with a git tag (`ch01-end`, `ch02-end`, `ch03-end`, …) that shows the project as it stood. The book has you make a local branch at a tag (`git switch -c ch03-start ch02-end`) before you start from it.
 
 ## Starting tags
 
-Besides the `chNN-end` tags, four tags mark a starting point that is not the end of the previous chapter. The chapter tells you when to use each.
+Besides the `chNN-end` tags, five tags mark a starting point that is not the end of the previous chapter. The chapter tells you when to use each.
 
 | Tag | What it is for |
 |---|---|
@@ -45,6 +46,7 @@ Besides the `chNN-end` tags, four tags mark a starting point that is not the end
 | `ch07-before` | Chapter 7: the project before the instruction files, where the agent's search job starts. |
 | `ch07-rules` | Chapter 7: the project with `AGENTS.md` and the skill in place, for the second run of the same job. |
 | `ch09-before` | Chapter 9: the project before the reservations feature that the coordinator splits among workers. |
+| `ch14-before` | Chapter 14: the project before the monthly report, with the briefs, the prompt and the checks. |
 
 ## Chapters
 
@@ -63,6 +65,7 @@ Besides the `chNN-end` tags, four tags mark a starting point that is not the end
 | 11 | `ch11/` | `automations/nightly-tests.md`, `scripts/weekday.sh` and `ch11/runs.ts`: the scheduled prompt, its precheck, and the run history as a table. |
 | 12 | `ch12/` | `bot/OtterKeeper/SOUL.md`, `ch12/soul.ts` and `ch12/draft-soul.md`: the bot's soul, a check that its rules are stated, and a weak soul to try the check on. |
 | 13 | `ch13/` | `scripts/doctor.ts`: four checks, from "is Orca running" to "can orca.yaml scripts run", and four lines that report; four small scripts that bring a failure back or look into a log without printing what it holds. |
+| 14 | `ch14/` | `ch14/briefs/`, `ch14/brief-check.ts`, `ch14/coordinator-prompt.md`, `docs/runbook.md` and `scripts/release-check.ts`: two task briefs and a check for them, the coordinator's prompt, the run book, and the pre-release check. The monthly report the workers built is in `src/report.ts` and `src/routes.ts`. |
 
 ## Versions and errata
 

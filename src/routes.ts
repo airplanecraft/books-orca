@@ -3,6 +3,7 @@
 // Run: node --test tests/routes.test.ts
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { LendingError } from './loans.ts'
+import { monthlyReport } from './report.ts'
 import { reservationsPage } from './reservations-page.ts'
 import { reserve } from './reservations.ts'
 import type { Reservation } from './reservations.ts'
@@ -56,6 +57,22 @@ export const ROUTES: Route[] = [
     answer: (_request, response) => {
       const reservations = readJson<Reservation[]>('reservations.json', [])
       json(response, 200, [...reservations].sort((a, b) => a.reservedOn.localeCompare(b.reservedOn)))
+    },
+  },
+  {
+    method: 'GET',
+    path: '/reports/monthly',
+    answer: (_request, response, url, today) => {
+      const month = url.searchParams.get('month')
+      if (month === null) { json(response, 400, { error: 'missing month' }); return }
+      if (!/^\d{4}-\d{2}$/.test(month)) { json(response, 400, { error: 'month must be YYYY-MM' }); return }
+      const reservations = readJson<Reservation[]>('reservations.json', [])
+      try {
+        json(response, 200, monthlyReport(loadBooks(), loadMembers(), loadLoans(), reservations, month, today))
+      } catch (error) {
+        if (error instanceof RangeError) { json(response, 400, { error: error.message }); return }
+        throw error
+      }
     },
   },
   {
