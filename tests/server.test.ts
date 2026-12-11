@@ -47,3 +47,29 @@ test('an unknown route is a 404 that names the route', async () => {
   assert.equal(response.status, 404)
   assert.match(((await response.json()) as { error: string }).error, /no route for GET \/nowhere/)
 })
+
+// region: overdue-test
+test('the overdue endpoint returns the loans past the loan period as JSON', async () => {
+  const today = todayIso()
+  writeJson('loans.json', [
+    { id: 'loan-old', bookId: 'b1', memberId: 'm1', lentOn: addDays(today, -20), returnedOn: null },
+    { id: 'loan-due', bookId: 'b2', memberId: 'm1', lentOn: addDays(today, -10), returnedOn: null },
+    { id: 'loan-back', bookId: 'b2', memberId: 'm1', lentOn: addDays(today, -40), returnedOn: addDays(today, -30) },
+  ])
+  const response = await get('/loans/overdue')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type') ?? '', /application\/json/)
+  const late = await response.json() as Array<{ id: string }>
+  assert.deepEqual(late.map((loan) => loan.id), ['loan-old'])
+})
+
+test('the overdue endpoint takes the loan period from the days query', async () => {
+  const today = todayIso()
+  writeJson('loans.json', [{ id: 'loan-10', bookId: 'b1', memberId: 'm1', lentOn: addDays(today, -10), returnedOn: null }])
+  assert.deepEqual(await (await get('/loans/overdue')).json(), [])
+  const response = await get('/loans/overdue?days=7')
+  assert.equal(response.status, 200)
+  const late = await response.json() as Array<{ id: string }>
+  assert.deepEqual(late.map((loan) => loan.id), ['loan-10'])
+})
+// endregion

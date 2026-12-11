@@ -29,6 +29,13 @@ export async function handle(request: IncomingMessage, response: ServerResponse)
       response.end(homePage(loadBooks(), loadMembers(), loadLoans(), today))
       return
     }
+    // region: overdue
+    if (request.method === 'GET' && url.pathname === '/loans/overdue') {
+      const days = Number(url.searchParams.get('days') ?? LOAN_DAYS)
+      json(response, 200, overdue(loadLoans(), today, days))
+      return
+    }
+    // endregion
     // region: lists
     if (request.method === 'GET' && (url.pathname === '/books' || url.pathname === '/loans' || url.pathname === '/members')) {
       const table = url.pathname.slice(1)
