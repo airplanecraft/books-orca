@@ -1,0 +1,50 @@
+# Orca, Step by Step
+
+The code of the book *Orca, Step by Step*, edition 2026-12: **ShelfOtter**, a lending register for a community library, and the scripts that go with it. Every listing in the book is a named region of a file in this repository.
+
+Repository: https://github.com/airplanecraft/books-orca.git
+
+## What you need
+
+- Node 24.9 or newer. DeepSeek Harness asks for it, and the project is plain TypeScript that Node runs directly. `node -v` prints the version you have.
+- git.
+- Orca 1.4.294 (the book pins it; chapter 2 shows how), and DeepSeek Harness (`npm i -g @deepseek-ai/dsh`), for the chapters that let an agent do the work. Chapter 2 installs both.
+- A DeepSeek key for those chapters. The agent keeps it in its own credentials file after **Sign in**, or, for a team, Orca holds it as a secret of the project; chapter 2 shows both. No file in this repository holds a key.
+
+The project itself has **no dependencies**: nothing to install, no lockfile. The tests use Node's own test runner.
+
+## Three steps
+
+```text
+node scripts/seed.ts     # writes the starting records to data/ (ten books, four members, six loans)
+npm test                 # 27 tests, offline, no key
+node src/server.ts       # the register on http://127.0.0.1:3000 (PORT to change it)
+```
+
+The first two need nothing but Node. The third opens nothing by itself; point a browser at the address, or let Orca's worktree browser show it to you in chapter 5.
+
+## The application
+
+| Part | File | What it does |
+|---|---|---|
+| Dates | `src/dates.ts` | Calendar dates as ISO strings, added day by day |
+| Records | `src/store.ts` | Books, members, and loans as three JSON files in `data/` |
+| Loans | `src/loans.ts` | Lend, return, and list what is overdue, with the date passed in |
+| Home page | `src/pages.ts` | What is overdue right now, as one HTML table |
+| Server | `src/server.ts` | `node:http`: `GET /`, `GET /books`, `GET /loans`, `GET /members`, `POST /loans`, `POST /returns` |
+
+Agents add to it as the book goes. Each chapter ends with a git tag (`ch01-end`, `ch02-end`, `ch03-end`, …) that shows the project as it stood. The book has you make a local branch at a tag (`git switch -c ch03-start ch02-end`) before you start from it.
+
+## Chapters
+
+| Chapter | Folder | What it holds |
+|---|---|---|
+| 1 | `ch01/` | Two small programs without Orca: a temporary repository with two worktrees, and two folders editing the same file name without touching each other. |
+
+## Versions and errata
+
+The book was recorded with Orca 1.4.294, DeepSeek Harness 0.2.2-rc.5, and `deepseek-flash`, in December 2026, on two machines: Node 25.6 for chapters 1 to 5 and 13, Node 25.9 for the others (see the preface). The code asks for Node 24.9 or newer, and 25.9 is a safe place to start. The repository carries chapter tags only (`ch01-end` and so on), no release tag. Corrections are listed in `ERRATA.md`; please report one through this repository's issues.
+
+## Licence
+
+Code: MIT License. The licence text is in `LICENSE`.
