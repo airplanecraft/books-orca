@@ -62,6 +62,7 @@ Besides the `chNN-end` tags, four tags mark a starting point that is not the end
 | 10 | `ch10/` | `scripts/cost.ts`, `ch10/spend-table.ts`, `ch10/memory.ts`: the spend from the session logs at peak and off-peak prices, a table of several sessions, and the memory of Orca and your workspaces. |
 | 11 | `ch11/` | `automations/nightly-tests.md`, `scripts/weekday.sh` and `ch11/runs.ts`: the scheduled prompt, its precheck, and the run history as a table. |
 | 12 | `ch12/` | `bot/OtterKeeper/SOUL.md`, `ch12/soul.ts` and `ch12/draft-soul.md`: the bot's soul, a check that its rules are stated, and a weak soul to try the check on. |
+| 13 | `ch13/` | `scripts/doctor.ts`: four checks, from "is Orca running" to "can orca.yaml scripts run", and four lines that report; four small scripts that bring a failure back or look into a log without printing what it holds. |
 
 ## Versions and errata
 

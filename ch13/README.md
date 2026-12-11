@@ -1,4 +1,4 @@
-# Chapter 13
+# Chapter 13 · When Something Goes Wrong
 
 | File | Output | What it does | Run |
 |---|---|---|---|
