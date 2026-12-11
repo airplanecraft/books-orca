@@ -19,7 +19,7 @@ async function readBody(request: IncomingMessage): Promise<Record<string, unknow
   const text = Buffer.concat(chunks).toString('utf8').trim()
   return text ? JSON.parse(text) as Record<string, unknown> : {}
 }
-/** One request: the page, the lists, a loan made or returned, or a 404. Errors from the loan functions become 409s. */
+/** One request: the page, the health check, the lists, a loan made or returned, or a 404. Errors from the loan functions become 409s. */
 export async function handle(request: IncomingMessage, response: ServerResponse): Promise<void> {
   const url = new URL(request.url ?? '/', 'http://localhost')
   const today = todayIso()
@@ -29,6 +29,12 @@ export async function handle(request: IncomingMessage, response: ServerResponse)
       response.end(homePage(loadBooks(), loadMembers(), loadLoans(), today))
       return
     }
+    // region: health
+    if (request.method === 'GET' && url.pathname === '/health') {
+      json(response, 200, { status: 'ok' })
+      return
+    }
+    // endregion
     // region: lists
     if (request.method === 'GET' && (url.pathname === '/books' || url.pathname === '/loans' || url.pathname === '/members')) {
       const table = url.pathname.slice(1)
