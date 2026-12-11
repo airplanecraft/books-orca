@@ -29,6 +29,12 @@ export async function handle(request: IncomingMessage, response: ServerResponse)
       response.end(homePage(loadBooks(), loadMembers(), loadLoans(), today))
       return
     }
+    // region: health
+    if (request.method === 'GET' && url.pathname === '/health') {
+      json(response, 200, { status: 'ok' })
+      return
+    }
+    // endregion
     // region: lists
     if (request.method === 'GET' && (url.pathname === '/books' || url.pathname === '/loans' || url.pathname === '/members')) {
       const table = url.pathname.slice(1)

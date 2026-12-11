@@ -42,6 +42,15 @@ test('a loan comes back with a POST to /returns', async () => {
   assert.notEqual(((await returned.json()) as { returnedOn: string | null }).returnedOn, null)
 })
 
+// region: health-test
+test('the health endpoint says the server is up', async () => {
+  const response = await get('/health')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type') ?? '', /application\/json/)
+  assert.deepEqual(await response.json(), { status: 'ok' })
+})
+// endregion
+
 test('an unknown route is a 404 that names the route', async () => {
   const response = await get('/nowhere')
   assert.equal(response.status, 404)
