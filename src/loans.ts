@@ -7,6 +7,9 @@ import type { Book, Loan } from './store.ts'
 /** How long a loan lasts unless the query says otherwise. */
 export const LOAN_DAYS = 14
 
+/** How many books one member may have out at once. */
+export const MAX_BOOKS_OUT = 5
+
 export class LendingError extends Error {}
 
 export function findBook(books: Book[], bookId: string): Book | undefined {
@@ -17,6 +20,12 @@ export function findBook(books: Book[], bookId: string): Book | undefined {
 export function lend(books: Book[], loans: Loan[], bookId: string, memberId: string, today: string): Loan {
   if (!findBook(books, bookId)) throw new LendingError(`no book ${bookId}`)
   if (isOut(loans, bookId)) throw new LendingError(`book ${bookId} is out`)
+  // region: member-limit
+  const booksOut = loans.filter((loan) => loan.memberId === memberId && loan.returnedOn === null).length
+  if (booksOut >= MAX_BOOKS_OUT) {
+    throw new LendingError(`member ${memberId} already has ${MAX_BOOKS_OUT} books out; the limit is ${MAX_BOOKS_OUT}`)
+  }
+  // endregion
   const loan: Loan = { id: `loan-${loans.length + 1}`, bookId, memberId, lentOn: today, returnedOn: null }
   loans.push(loan)
   return loan
