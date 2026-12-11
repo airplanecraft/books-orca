@@ -18,8 +18,8 @@ function fakeResponse() {
 }
 const request = (method: string) => ({ method }) as IncomingMessage
 
-test('the table starts empty, so nothing matches and the server carries on', async () => {
-  assert.deepEqual(ROUTES, [])
+test('the table holds complete rows, and nothing matches an unknown path', async () => {
+  assert.ok(ROUTES.every((row) => row.method !== '' && row.path.startsWith('/')))
   const { response, sent } = fakeResponse()
   assert.equal(await routed(request('GET'), response, new URL('http://localhost/anything'), '2026-12-11'), false)
   assert.equal(sent.status, 0)

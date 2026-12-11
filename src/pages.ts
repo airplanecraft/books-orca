@@ -32,6 +32,7 @@ export function homePage(books: Book[], members: Member[], loans: Loan[], today:
 <style>body{font-family:system-ui,sans-serif;margin:2rem}table{border-collapse:collapse}td,th{padding:.3rem .8rem;border-bottom:1px solid #ccc}h1{font-size:1.4rem}</style>
 </head><body>
 <h1>${escapeHtml(name)} · overdue right now</h1>
+<nav><a href="/reservations/page">Reservations</a></nav>
 <p>${late.length} loan(s) out past ${LOAN_DAYS} days, on ${today}.</p>
 ${tableHead}
 <tbody>${rows.join('\n')}</tbody></table>
