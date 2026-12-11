@@ -6,6 +6,7 @@ import type { IncomingMessage, Server, ServerResponse } from 'node:http'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { todayIso } from './dates.ts'
+import { fines } from './fines.ts'
 import { homePage } from './pages.ts'
 import { LendingError, LOAN_DAYS, lend, overdue, returnBook } from './loans.ts'
 import { loadBooks, loadLoans, loadMembers, saveLoans } from './store.ts'
@@ -29,6 +30,12 @@ export async function handle(request: IncomingMessage, response: ServerResponse)
       response.end(homePage(loadBooks(), loadMembers(), loadLoans(), today))
       return
     }
+    // region: fines
+    if (request.method === 'GET' && url.pathname === '/loans/fines') {
+      json(response, 200, fines(loadLoans(), today))
+      return
+    }
+    // endregion
     // region: lists
     if (request.method === 'GET' && (url.pathname === '/books' || url.pathname === '/loans' || url.pathname === '/members')) {
       const table = url.pathname.slice(1)

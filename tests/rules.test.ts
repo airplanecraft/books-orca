@@ -27,3 +27,37 @@ before(async () => {
   close = started.close
 })
 after(async () => { await close() })
+
+// region: fines-test
+test('the fines endpoint returns every overdue loan with its fine as JSON', async () => {
+  const today = todayIso()
+  writeJson('loans.json', [
+    { id: 'loan-late', bookId: 'b1', memberId: 'm1', lentOn: addDays(today, -17), returnedOn: null },
+    { id: 'loan-due', bookId: 'b2', memberId: 'm1', lentOn: addDays(today, -14), returnedOn: null },
+    { id: 'loan-back-late', bookId: 'b2', memberId: 'm1', lentOn: addDays(today, -40), returnedOn: addDays(today, -20) },
+    { id: 'loan-back', bookId: 'b2', memberId: 'm1', lentOn: addDays(today, -40), returnedOn: addDays(today, -30) },
+  ])
+  const response = await get('/loans/fines')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type') ?? '', /application\/json/)
+  assert.deepEqual(await response.json(), [{
+    id: 'loan-back-late',
+    bookId: 'b2',
+    memberId: 'm1',
+    lentOn: addDays(today, -40),
+    returnedOn: addDays(today, -20),
+    dueOn: addDays(today, -26),
+    daysLate: 6,
+    fine: 3,
+  }, {
+    id: 'loan-late',
+    bookId: 'b1',
+    memberId: 'm1',
+    lentOn: addDays(today, -17),
+    returnedOn: null,
+    dueOn: addDays(today, -3),
+    daysLate: 3,
+    fine: 1.5,
+  }])
+})
+// endregion
