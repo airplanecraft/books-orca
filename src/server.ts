@@ -11,6 +11,7 @@ import { booksCsv } from './export.ts'
 import { fines } from './fines.ts'
 import { homePage } from './pages.ts'
 import { LendingError, LOAN_DAYS, lend, overdue, returnBook } from './loans.ts'
+import { routed } from './routes.ts'
 import { loadBooks, loadLoans, loadMembers, saveLoans } from './store.ts'
 const json = (response: ServerResponse, status: number, body: unknown): void => {
   response.writeHead(status, { 'content-type': 'application/json; charset=utf-8' })
@@ -27,6 +28,7 @@ export async function handle(request: IncomingMessage, response: ServerResponse)
   const url = new URL(request.url ?? '/', 'http://localhost')
   const today = todayIso()
   try {
+    if (await routed(request, response, url, today)) return
     if (request.method === 'GET' && url.pathname === '/') {
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
       response.end(homePage(loadBooks(), loadMembers(), loadLoans(), today))

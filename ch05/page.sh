@@ -16,7 +16,7 @@ node src/server.ts &
 SERVER=$!
 trap 'kill $SERVER 2> /dev/null' EXIT
 # wait for the application to answer,
-# half a second at a time and about five seconds
+# half a second at a time and at most five seconds
 WAIT=0
 until curl -s -o /dev/null "http://127.0.0.1:$PORT/"; do
   WAIT=$((WAIT + 1))

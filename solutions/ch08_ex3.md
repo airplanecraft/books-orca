@@ -2,11 +2,11 @@
 
 This exercise is done in Orca and has no offline solution. We did the part that needs no window and recorded it (Output 8.11 of the chapter). We did not open a `Board` tab by hand: the screen of the recording machine was locked, so what the tab looks like in the window is not described here.
 
-Setup: your clone of the book's repository with `ch08-end` checked out, added to Orca as a project named `books-orca` (chapter 2), with the `orca` command registered (section 8.2) so that a terminal outside Orca finds it.
+Setup: your clone of the book's repository, added to Orca as a project named `books-orca` (chapter 2), with the `orca` command registered (section 8.2) so that a terminal outside Orca finds it.
 
-What to do, in a terminal of any workspace of that project that has `ch08-end` checked out:
+What to do, in a terminal of any workspace of that project:
 
-1. Open a terminal from the command line: `orca terminal create --worktree active --title Board --command "node scripts/board.ts --live name:books-orca"`. It prints `Created terminal term_... (title: "Board")` with a handle of its own. Keep the handle. (`--worktree active` works only from an Orca terminal inside that workspace; from an ordinary terminal write `--worktree path:<your clone's folder>` instead, as the exercise does.)
+1. Open a terminal from the command line: `orca terminal create --worktree active --title Board --command "node scripts/board.ts --live name:books-orca"`. It prints `Created terminal term_... (title: "Board")` with a handle of its own. Keep the handle.
 2. Read it: `orca terminal read --terminal <handle> --screen`. Give it a second or two first.
 3. Close it: `orca terminal close --terminal <handle>`. It prints `Closed terminal ... PTY killed.`
 4. In an ordinary terminal that has the command registered, run the same board yourself: `node scripts/board.ts --live name:books-orca`.
