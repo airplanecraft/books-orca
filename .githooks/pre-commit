@@ -1,0 +1,12 @@
+#!/bin/sh
+# Refuse a commit whose staged lines end in a space or still hold a conflict marker.
+# Book: Chapter 6, section 6.4
+# Run: git config core.hooksPath .githooks   (once per clone; from then on git runs this before every commit)
+
+# git's own check of the staged lines: trailing spaces, a space before a tab,
+# and the <<<<<<< ======= >>>>>>> lines a conflict leaves behind
+if git diff --cached --check; then
+  exit 0
+fi
+echo "pre-commit: fix the lines above, stage them again, and commit again" >&2
+exit 1

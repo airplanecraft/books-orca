@@ -17,7 +17,7 @@ The project itself has **no dependencies**: nothing to install, no lockfile. The
 
 ```text
 node scripts/seed.ts     # writes the starting records to data/ (ten books, four members, six loans)
-npm test                 # 89 tests, offline, no key
+npm test                 # 98 tests, offline, no key
 node src/server.ts       # the register on http://127.0.0.1:3000 (PORT to change it)
 ```
 
@@ -35,6 +35,14 @@ The first two need nothing but Node. The third opens nothing by itself; point a 
 
 Agents add to it as the book goes: the `health` endpoint in chapter 2, the overdue endpoint, the CSV export, and the home page's Days out column in chapter 3, fines and the member loan limit in chapter 5. Each chapter ends with a git tag (`ch01-end`, `ch02-end`, `ch03-end`, …) that shows the project as it stood. The book has you make a local branch at a tag (`git switch -c ch03-start ch02-end`) before you start from it.
 
+## Starting tags
+
+Besides the `chNN-end` tags, one tag marks a starting point that is not the end of the previous chapter. The chapter tells you when to use it.
+
+| Tag | What it is for |
+|---|---|
+| `ch06-base` | Chapter 6: the project with the six jobs of chapters 2 to 5 taken out again, as six `feature/*` branches to merge one by one. |
+
 ## Chapters
 
 | Chapter | Folder | What it holds |
@@ -44,6 +52,7 @@ Agents add to it as the book goes: the `health` endpoint in chapter 2, the overd
 | 3 | `ch03/` | `orca.yaml`, `.worktreeinclude`, `src/server.ts` (the overdue route), `src/export.ts`, and `src/pages.ts`: the setup script, the overdue endpoint, the CSV export, and the Days out column. |
 | 4 | `ch04/` | `scripts/env-names.sh` and its test: which environment variables the agent can see (names only, never values); `permission-check.sh`, one prompt put to the agent in a named permission mode. |
 | 5 | `ch05/` | `scripts/review.ts`, `scripts/notes.ts` (reads `replay/notes.json`), `ch05/page.sh`: the review, the notes sent back, and a page read in the browser of the workspace. |
+| 6 | `ch06/` | `scripts/merge-plan.ts`, two demos in a temporary repository (a conflict, the hook), `.githooks/pre-commit`, and `scripts/make-remote.sh`: what may conflict, the hook, and a local bare repository as the remote. |
 
 ## Versions and errata
 
