@@ -8,10 +8,8 @@ import type { Book, Loan, Member } from './store.ts'
 
 const escapeHtml = (text: string): string => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
-/** The head of the table, with its last column: how many days each loan has been out. */
-// region: days-out-header
-const tableHead = '<table><thead><tr><th>Title</th><th>Author</th><th>Borrower</th><th>Due</th><th>Days late</th><th>Days out</th></tr></thead>'
-// endregion
+/** The head of the table. */
+const tableHead = '<table><thead><tr><th>Title</th><th>Author</th><th>Borrower</th><th>Due</th><th>Days late</th></tr></thead>'
 
 /** The home page: every overdue loan with the book, the borrower, and how many days late it is. */
 export function homePage(books: Book[], members: Member[], loans: Loan[], today: string): string {
@@ -22,10 +20,7 @@ export function homePage(books: Book[], members: Member[], loans: Loan[], today:
     const member = members.find((item) => item.id === loan.memberId)
     const due = addDays(loan.lentOn, LOAN_DAYS)
     return `<tr><td>${escapeHtml(book?.title ?? loan.bookId)}</td><td>${escapeHtml(book?.author ?? '')}</td>` +
-      `<td>${escapeHtml(member?.name ?? loan.memberId)}</td><td>${due}</td><td>${daysBetween(due, today)}</td>` +
-      // region: days-out-row
-      `<td>${daysBetween(loan.lentOn, today)}</td></tr>`
-      // endregion
+      `<td>${escapeHtml(member?.name ?? loan.memberId)}</td><td>${due}</td><td>${daysBetween(due, today)}</td></tr>`
   })
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>${escapeHtml(name)}</title>

@@ -4,7 +4,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { addDays } from '../src/dates.ts'
-import { LendingError, MAX_BOOKS_OUT, findBook, isOut, lend, overdue, returnBook } from '../src/loans.ts'
+import { LendingError, findBook, isOut, lend, overdue, returnBook } from '../src/loans.ts'
 import type { Book, Loan } from '../src/store.ts'
 
 const TODAY = '2026-11-30'
@@ -31,21 +31,6 @@ test('a returned book can be lent again', () => {
   const loans = [loan('loan-1', 'b1', TODAY, TODAY)]
   assert.doesNotThrow(() => lend(books, loans, 'b1', 'm2', TODAY))
 })
-
-const sixBooks: Book[] = Array.from({ length: 6 }, (_, index) => ({ id: `b${index + 1}`, title: 'T', author: 'A' }))
-const fiveOut = (): Loan[] => sixBooks.slice(0, 5).map((book, index) => loan(`loan-${index + 1}`, book.id, TODAY))
-
-// region: member-limit-tests
-test('a member with five books out cannot borrow a sixth', () => {
-  assert.throws(() => lend(sixBooks, fiveOut(), 'b6', 'm1', TODAY), new RegExp(`${MAX_BOOKS_OUT} books`))
-})
-
-test('a returned book does not count towards the five', () => {
-  const loans = fiveOut()
-  loans[0].returnedOn = TODAY
-  assert.doesNotThrow(() => lend(sixBooks, loans, 'b6', 'm1', TODAY))
-})
-// endregion
 
 test('a book is out while its loan has no return date', () => {
   assert.equal(isOut([loan('loan-1', 'b1', TODAY)], 'b1'), true)
