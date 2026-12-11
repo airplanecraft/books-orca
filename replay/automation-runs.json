@@ -1,0 +1,121 @@
+{
+  "id": "43d9c430-c52b-4e84-b698-345cbe78c25b",
+  "ok": true,
+  "result": {
+    "runs": [
+      {
+        "id": "b995a8df-9df4-4b47-be20-d105d10d7ce5",
+        "automationId": "bdc05a14-2d53-4c7e-a9e0-a2b5c0b10b78",
+        "runNumber": 3,
+        "runContext": {
+          "kind": "workspace-run",
+          "projectId": "repo:11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+          "hostId": "local",
+          "projectHostSetupId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+          "repoId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+          "path": "<recording>"
+        },
+        "sourceContext": null,
+        "title": "Nightly tests run 3",
+        "scheduledFor": 1796947500000,
+        "status": "skipped_precheck",
+        "trigger": "scheduled",
+        "workspaceId": null,
+        "workspaceDisplayName": null,
+        "sessionKind": "terminal",
+        "chatSessionId": null,
+        "terminalSessionId": null,
+        "terminalPaneKey": null,
+        "terminalPtyId": null,
+        "outputSnapshot": null,
+        "precheckResult": {
+          "command": "sh scripts/weekday.sh 2026-12-12",
+          "exitCode": 1,
+          "timedOut": false,
+          "durationMs": 14,
+          "stdout": "2026-12-12 is a Saturday: skip\n",
+          "stderr": "",
+          "stdoutTruncated": false,
+          "stderrTruncated": false,
+          "error": null,
+          "startedAt": 1796947718399,
+          "completedAt": 1796947718413
+        },
+        "usage": null,
+        "error": "Precheck exited with code 1.",
+        "startedAt": 1796947718398,
+        "dispatchedAt": null,
+        "createdAt": 1796947718390
+      },
+      {
+        "id": "ffaeaa21-cacf-4791-a9c4-0c0050552e10",
+        "automationId": "bdc05a14-2d53-4c7e-a9e0-a2b5c0b10b78",
+        "runNumber": 2,
+        "runContext": {
+          "kind": "workspace-run",
+          "projectId": "repo:11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+          "hostId": "local",
+          "projectHostSetupId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+          "repoId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+          "path": "<recording>"
+        },
+        "sourceContext": null,
+        "title": "Nightly tests run 2",
+        "scheduledFor": 1796946960000,
+        "status": "dispatch_failed",
+        "trigger": "scheduled",
+        "workspaceId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/auto-nightly-tests-run-2-20261210T2356",
+        "workspaceDisplayName": "auto-nightly-tests-run-2-20261210T2356",
+        "sessionKind": "terminal",
+        "chatSessionId": null,
+        "terminalSessionId": "1b2b9561-6831-4d81-958e-e6d6a4f2a726",
+        "terminalPaneKey": "1b2b9561-6831-4d81-958e-e6d6a4f2a726:4bc4de53-3dfe-4af5-8b91-2a167307b5f0",
+        "terminalPtyId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/auto-nightly-tests-run-2-20261210T2356@@390855ac",
+        "outputSnapshot": null,
+        "precheckResult": null,
+        "usage": null,
+        "error": "DeepSeek Harness started, but Orca could not send this run's prompt.",
+        "startedAt": 1796947178383,
+        "dispatchedAt": null,
+        "createdAt": 1796947178373,
+        "launchedAt": 1796947178400
+      },
+      {
+        "id": "d4315a53-c0af-4717-9e9e-764e403ad9b5",
+        "automationId": "bdc05a14-2d53-4c7e-a9e0-a2b5c0b10b78",
+        "runNumber": 1,
+        "runContext": {
+          "kind": "workspace-run",
+          "projectId": "repo:11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+          "hostId": "local",
+          "projectHostSetupId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+          "repoId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6",
+          "path": "<recording>"
+        },
+        "sourceContext": null,
+        "title": "Nightly tests run 1",
+        "scheduledFor": 1796946762754,
+        "status": "dispatch_failed",
+        "trigger": "manual",
+        "workspaceId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/auto-nightly-tests-run-1-20261210T2352",
+        "workspaceDisplayName": "auto-nightly-tests-run-1-20261210T2352",
+        "sessionKind": "terminal",
+        "chatSessionId": null,
+        "terminalSessionId": "ef140461-75c7-4b13-bd37-ebcdd54b774f",
+        "terminalPaneKey": "ef140461-75c7-4b13-bd37-ebcdd54b774f:83f39c3e-153c-42db-bc57-906a79376dad",
+        "terminalPtyId": "11462ae3-afac-41c8-8fdc-1f9c2aa804c6::~/orca/workspaces/books-orca/auto-nightly-tests-run-1-20261210T2352@@52539457",
+        "outputSnapshot": null,
+        "precheckResult": null,
+        "usage": null,
+        "error": "DeepSeek Harness started, but Orca could not send this run's prompt.",
+        "startedAt": 1796946762759,
+        "dispatchedAt": null,
+        "createdAt": 1796946762754,
+        "launchedAt": 1796946762761
+      }
+    ]
+  },
+  "_meta": {
+    "runtimeId": "91e53f11-2cf9-4f74-be66-bff6bb1a268b"
+  }
+}
